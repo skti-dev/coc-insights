@@ -85,6 +85,12 @@ Esses diferenciais tornam o assistente não apenas uma ferramenta útil, mas tam
 
 ---
 
+## 📋 Requisitos
+
+- Python 3.10 ou superior (exigido pelas versões atuais do LangChain; `requirements.txt` não fixa versões)
+- pip
+- Uma chave de API da [OpenAI](https://platform.openai.com/api-keys)
+
 ## ⚙️ Como Executar Localmente
 
 ```bash
@@ -100,25 +106,35 @@ source .venv/bin/activate  # Linux/macOS
 # Instale as dependências
 pip install -r requirements.txt
 
-# Crie um arquivo .env
+# Crie um arquivo .env (use o env-example.txt como referência)
 touch .env
 
-# Veja o arquivo env-example.txt para preencher o seu próprio .env
+# Rode os scripts de web scraping a partir da raiz do projeto;
+# eles salvam os arquivos JSON dentro de data/
+python scripts/army_buildings.py
+python scripts/army.py
+python scripts/defenses.py
 
-# Rode os arquivos dentro da pasta 'scripts' para fazer o web scraping e armazenar dentro de /data
-python army_buildings.py
-python army.py
-python defenses.py
-
-# A aplicação já está pronta e pode ser iniciada pelo comando do streamlit
-streamlit run .\Home.py
+# Inicie a aplicação
+streamlit run Home.py
 ```
+
+## 🔐 Variáveis de Ambiente
+
+| Variável                           | Obrigatória | Descrição                                                        |
+| ---------------------------------- | ----------- | ---------------------------------------------------------------- |
+| `OPENAI_API_KEY`                   | Sim         | Chave da OpenAI usada pelos modelos `gpt-4o` e `gpt-4o-mini`.    |
+| `STREAMLIT_SERVER_MAX_UPLOAD_SIZE` | Não         | Tamanho máximo, em MB, do upload de imagens (padrão: `2`).       |
+| `LANGSMITH_TRACING`                | Não         | `true` para enviar os traces das chains ao LangSmith.            |
+| `LANGSMITH_ENDPOINT`               | Não         | Endpoint da API do LangSmith.                                    |
+| `LANGSMITH_API_KEY`                | Não         | Chave da API do LangSmith.                                       |
+| `LANGSMITH_PROJECT`                | Não         | Nome do projeto no LangSmith.                                    |
 
 ## 📎 Referências
 
 - [Clash of Clans Fandom Wiki](https://clashofclans.fandom.com)
-- [LangChain Docs]()
-- [Streamlit Docs]()
+- [LangChain Docs](https://python.langchain.com/)
+- [Streamlit Docs](https://docs.streamlit.io/)
 - [LangSmith Docs](https://docs.smith.langchain.com/)
 
 ## 💡 Próximos Passos
@@ -127,6 +143,14 @@ streamlit run .\Home.py
 - [ ] Implementar feedback de usuário por resposta;
 - [ ] Suporte para múltiplos idiomas;
 - [ ] Dashboard de estatísticas de uso;
+
+## ⚠️ Aviso
+
+Este é um projeto de fã, sem fins comerciais, e **não é afiliado, endossado, patrocinado ou aprovado pela Supercell**. Clash of Clans e todos os nomes, imagens e marcas relacionados são propriedade da Supercell. Os dados do jogo são coletados da [Clash of Clans Fandom Wiki](https://clashofclans.fandom.com) e seguem os termos de uso da fonte original. Para mais informações, consulte a [Política de Conteúdo de Fãs da Supercell](https://supercell.com/en/fan-content-policy/).
+
+## 📄 Licença
+
+O código deste projeto é distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
 ## 📬 Contato
 

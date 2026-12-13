@@ -8,7 +8,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 sqlite_connection_string = "sqlite:///db/chat_history.db"
 
 def load_history_from_db(session_id):
-  db_history = SQLChatMessageHistory(session_id=session_id, connection_string=sqlite_connection_string)
+  db_history = SQLChatMessageHistory(session_id=session_id, connection=sqlite_connection_string)
   messages = db_history.messages
 
   history_as_dict = []
@@ -28,5 +28,5 @@ def clear_db_history(session_id=None):
   if session_id is None:
     session_id = 'Anônimo'
 
-  db_history = SQLChatMessageHistory(session_id=session_id, connection_string=sqlite_connection_string)
+  db_history = SQLChatMessageHistory(session_id=session_id, connection=sqlite_connection_string)
   db_history.clear()

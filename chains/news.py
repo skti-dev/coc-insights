@@ -1,12 +1,12 @@
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
-from langchain.agents import tool
+from langchain_core.tools import tool
 from langchain_community.document_loaders.web_base import WebBaseLoader
 import re
 from slugify import slugify
 from langchain_core.utils.function_calling import convert_to_openai_function
-from langchain.agents.output_parsers import OpenAIFunctionsAgentOutputParser
+from langchain_classic.agents.output_parsers import OpenAIFunctionsAgentOutputParser
 from langchain_core.agents import AgentFinish
 
 def get_news_data(return_slug_and_urls=True):

@@ -52,7 +52,7 @@ git clone https://github.com/skti-dev/coc-insights.git
 cd coc-insights
 python -m venv .venv
 source .venv/bin/activate   # no Windows: .venv\Scripts\activate
-pip install -r requirements.txt "langchain<0.4" "langchain-community<0.4"
+pip install -r requirements.txt
 
 cp env-example.txt .env     # preencha OPENAI_API_KEY
 
@@ -66,7 +66,7 @@ streamlit run Home.py
 
 Abra http://localhost:8501.
 
-`requirements.txt` não fixa versões; o código usa importações do LangChain 0.3, por isso o limite no `pip install`.
+As versões das dependências ficam fixas em `requirements.txt`. Para os testes e o lint, instale também `requirements-dev.txt` e rode `pytest`.
 
 | Comando | O que faz |
 |---|---|
@@ -74,6 +74,7 @@ Abra http://localhost:8501.
 | `python scripts/army.py` | Coleta tropas, heróis e feitiços |
 | `python scripts/defenses.py` | Coleta as defesas |
 | `streamlit run Home.py` | Inicia o chat |
+| `pytest` | Roda os testes (precisa de `requirements-dev.txt`) |
 
 ## Configuração
 
@@ -103,8 +104,14 @@ cp env-example.txt .env
 Home.py        # chat principal
 pages/         # avisos e referências
 chains/        # classificação da pergunta e chains de resposta
-utils/         # banco, análise de imagem, cache e interface
+utils/         # banco, análise de imagem, validação, logs e interface
+services/      # cache e sessão
+config/        # configurações lidas do .env
+constants/     # constantes do app
+models/        # modelos de domínio
+exceptions/    # exceções do app
 scripts/       # scraping que gera a base em data/
+tests/         # testes com pytest
 ```
 
 ## Créditos e avisos

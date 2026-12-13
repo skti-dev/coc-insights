@@ -22,7 +22,7 @@ sqlite_url = 'sqlite:///db/chat_history.db'
 def get_by_session_id(session_id):
   return SQLChatMessageHistory(
     session_id=session_id,
-    connection_string=sqlite_url
+    connection=sqlite_url
   )
 
 attack_strategy = 'estrategia de ataque'
